@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ge">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Knight Laundry | სამრეცხაო სერვისი სასტუმროებისთვის</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="logo.webp">
+    <meta name="description" content="პროფესიული სამრეცხაო სერვისი სასტუმროებისა და გათბობის-სასტუმროებისთვის აჭარის რეგიონში.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:        #EAF5FB;
+            --bg2:       #DDF0FA;
+            --teal:      #1BC6E8;
+            --teal-dark: #0096B7;
+            --navy:      #1A2A3A;
+            --white:     #ffffff;
+            --text:      #1A2A3A;
+            --text-mid:  #4A6070;
+            --text-light:#7A96A8;
+            --bubble:    rgba(27,198,232,0.13);
+            --card-bg:   rgba(255,255,255,0.88);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ─── BUBBLES (decorative scattered circles) ─── */
+        .bubbles {
+            position: fixed; inset: 0;
+            pointer-events: none; z-index: 0;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--bubble);
+        }
+        .b1  { width:180px; height:180px; top:5%;   left:-60px; }
+        .b2  { width:100px; height:100px; top:12%;  right:5%; }
+        .b3  { width:60px;  height:60px;  top:30%;  left:8%; }
+        .b4  { width:220px; height:220px; top:45%;  right:-80px; }
+        .b5  { width:80px;  height:80px;  top:60%;  left:3%; }
+        .b6  { width:140px; height:140px; top:75%;  left:40%; }
+        .b7  { width:50px;  height:50px;  top:85%;  right:10%; }
+        .b8  { width:160px; height:160px; top:90%;  left:-50px; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(234,245,251,0.92);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 6%;
+            height: 60px;
+            border-bottom: 2px solid var(--teal);
+        }
+
+        .nav-brand {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav-brand-name {
+            font-size: 15px; font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--navy);
+        }
+        .nav-brand-name span {
+            font-weight: 300;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-left: 4px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-right {
+            display: flex; align-items: center; gap: 14px;
+        }
+
+        .lang-toggle {
+            display: flex; gap: 2px;
+            background: rgba(27,198,232,0.1);
+            border-radius: 8px;
+            padding: 3px;
+        }
+        .lang-btn {
+            padding: 4px 10px;
+            border: none; cursor: pointer;
+            border-radius: 6px;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.5px;
+            background: transparent;
+            color: var(--text-light);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active {
+            background: var(--teal);
+            color: white;
+            box-shadow: 0 2px 8px rgba(27,198,232,0.35);
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px; font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(27,198,232,0.3);
+        }
+        .nav-cta:hover { background: var(--teal-dark); }
+
+        /* ─── SECTIONS ─── */
+        section { position: relative; z-index: 1; padding: 70px 6%; }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px; font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 20px;
+            background: rgba(27,198,232,0.1);
+            padding: 6px 18px;
+            border-radius: 100px;
+            border: 1px solid rgba(27,198,232,0.25);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .hero-sub-ka {
+            font-size: clamp(13px, 1.5vw, 15px);
+            font-weight: 400;
+            color: var(--teal);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .hero-sub-en {
+            font-size: clamp(12px, 1.2vw, 14px);
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .hero-desc {
+            font-size: clamp(14px, 1.5vw, 16px);
+            color: var(--text-mid);
+            max-width: 560px;
+            line-height: 1.75;
+            margin: 0 auto 44px;
+        }
+
+        /* Stats row */
+        .hero-stats {
+            display: flex; gap: 0;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 0;
+            margin-bottom: 44px;
+            box-shadow: 0 8px 32px rgba(27,198,232,0.12);
+            border: 1px solid rgba(27,198,232,0.2);
+            overflow: hidden;
+        }
+
+        .hero-stat {
+            flex: 1;
+            padding: 22px 20px;
+            text-align: center;
+            border-right: 1px solid rgba(27,198,232,0.15);
+        }
+        .hero-stat:last-child { border-right: none; }
+
+        .stat-val {
+            font-size: 28px; font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-val span { color: var(--teal); }
+        .stat-lbl {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-actions {
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 20px rgba(27,198,232,0.4);
+            transition: all 0.2s;
+        }
+        .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: var(--card-bg);
+            color: var(--navy);
+            padding: 14px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1.5px solid rgba(27,198,232,0.3);
+            transition: all 0.2s;
+        }
+        .btn-outline:hover { border-color: var(--teal); }
+
+        /* ─── SECTION HEADER ─── */
+        .sec-header { text-align: center; margin-bottom: 44px; }
+        .sec-tag {
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 12px;
+        }
+        .sec-title {
+            font-size: clamp(22px, 3.5vw, 38px);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .sec-sub-ru {
+            font-size: 14px;
+            color: var(--teal);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .sec-sub-en {
+            font-size: 13px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sec-divider {
+            width: 60px; height: 3px;
+            background: var(--teal);
+            border-radius: 3px;
+            margin: 16px auto 0;
+        }
+
+        /* ─── SERVICES ─── */
+        #services { background: rgba(255,255,255,0.35); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px 20px;
+            border: 1.5px solid rgba(27,198,232,0.15);
+            box-shadow: 0 2px 12px rgba(27,198,232,0.06);
+            transition: all 0.2s;
+        }
+        .service-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 6px 24px rgba(27,198,232,0.15);
+            transform: translateY(-3px);
+        }
+
+        .svc-num {
+            width: 30px; height: 30px;
+            background: var(--teal);
+            color: white;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .svc-name-ka { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+        .svc-name-ru { font-size: 11px; font-weight: 400; color: var(--teal); margin-bottom: 2px; }
+        .svc-name-en { font-size: 11px; color: var(--text-light); }
+
+        /* ─── WHY US ─── */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px 24px;
+            display: flex; gap: 18px;
+            border: 1.5px solid rgba(27,198,232,0.15);
+            box-shadow: 0 2px 12px rgba(27,198,232,0.06);
+            transition: all 0.2s;
+        }
+        .why-card:hover { border-color: var(--teal); }
+
+        .why-icon-box {
+            width: 50px; height: 50px; flex-shrink: 0;
+            background: rgba(27,198,232,0.12);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .why-title-ka { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+        .why-title-ru { font-size: 11px; color: var(--teal); font-weight: 500; margin-bottom: 6px; }
+        .why-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+        /* ─── HOW IT WORKS ─── */
+        #how { background: rgba(255,255,255,0.35); }
+
+        .steps-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1.5px solid rgba(27,198,232,0.15);
+            box-shadow: 0 2px 12px rgba(27,198,232,0.06);
+        }
+
+        .step-circle {
+            width: 56px; height: 56px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 900;
+            color: white;
+            margin: 0 auto 18px;
+            box-shadow: 0 4px 16px rgba(27,198,232,0.35);
+        }
+
+        .step-ka { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+        .step-ru { font-size: 11px; color: var(--teal); font-weight: 500; margin-bottom: 3px; }
+        .step-en { font-size: 11px; color: var(--text-light); margin-bottom: 12px; }
+        .step-note { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+        /* ─── PRICING ─── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px 22px;
+            border: 1.5px solid rgba(27,198,232,0.15);
+            text-align: center;
+        }
+        .price-card.featured {
+            border-color: var(--teal);
+            background: rgba(27,198,232,0.08);
+            box-shadow: 0 6px 24px rgba(27,198,232,0.2);
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            font-size: 10px; font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .price-type-ka { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+        .price-type-ru { font-size: 11px; color: var(--teal); margin-bottom: 2px; }
+        .price-type-en { font-size: 11px; color: var(--text-light); margin-bottom: 20px; }
+
+        .price-val {
+            font-size: 32px; font-weight: 900; color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .price-val span { color: var(--teal); font-size: 18px; }
+        .price-per { font-size: 12px; color: var(--text-light); margin-bottom: 20px; }
+
+        .price-features { list-style: none; text-align: left; }
+        .price-features li {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13px; color: var(--text-mid);
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(27,198,232,0.1);
+        }
+        .price-features li:last-child { border-bottom: none; }
+        .price-features li::before { content: '✓'; color: var(--teal); font-weight: 800; }
+
+        /* ─── CONTACT SECTION ─── */
+        #contact { background: rgba(255,255,255,0.35); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 24px;
+            border: 1.5px solid rgba(27,198,232,0.2);
+            box-shadow: 0 4px 20px rgba(27,198,232,0.08);
+            text-align: center;
+        }
+        .contact-icon {
+            font-size: 32px; margin-bottom: 12px;
+        }
+        .contact-label {
+            font-size: 13px; font-weight: 700;
+            color: var(--teal);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .contact-value {
+            font-size: 18px; font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .contact-sub {
+            font-size: 12px; color: var(--text-light);
+            margin-bottom: 16px;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .contact-btn:hover { background: var(--teal-dark); }
+
+        /* Instagram card special */
+        .ig-card { background: linear-gradient(135deg, rgba(240,148,51,0.08), rgba(200,60,136,0.08)); border-color: rgba(200,60,136,0.2); }
+        .ig-handle { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+        .ig-btn { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .ig-btn:hover { opacity: 0.9; }
+
+        /* QR code box */
+        .qr-wrap {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            display: inline-block;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .qr-wrap img { width: 120px; height: 120px; display: block; }
+
+        /* Hours card */
+        .hours-row {
+            display: flex; justify-content: center; align-items: center;
+            gap: 8px;
+            background: rgba(27,198,232,0.1);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-top: 12px;
+        }
+        .hours-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; }
+        .hours-text { font-size: 14px; font-weight: 700; color: var(--navy); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--navy);
+            padding: 28px 6%;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+            position: relative; z-index: 1;
+        }
+        .footer-brand { font-size: 14px; font-weight: 700; color: white; }
+        .footer-brand span { font-weight: 300; color: rgba(255,255,255,0.4); font-size: 11px; margin-left: 6px; }
+        .footer-wa {
+            font-size: 13px; color: var(--teal);
+            text-decoration: none; font-weight: 600;
+        }
+        .footer-ig {
+            font-size: 13px; color: rgba(255,255,255,0.5);
+            text-decoration: none;
+        }
+        .footer-ig:hover { color: white; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .hero-stats { flex-direction: column; }
+            .hero-stat { border-right: none; border-bottom: 1px solid rgba(27,198,232,0.15); }
+            .hero-stat:last-child { border-bottom: none; }
+            .why-grid { grid-template-columns: 1fr; }
+            .steps-row { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            nav .nav-cta { display: none; }
+        }
+
+        /* ─── LANGUAGE CONTROL ─── */
+        [data-lang] { display: none; }
+        [data-lang].lang-active { display: block; }
+        [data-lang].lang-active-flex { display: flex; }
+        [data-lang].lang-active-inline { display: inline; }
+    </style>
+</head>
+<body>
+
+<!-- Decorative bubbles -->
+<div class="bubbles">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="bubble b6"></div>
+    <div class="bubble b7"></div>
+    <div class="bubble b8"></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+    <div class="nav-brand">
+        <img src="logo.webp" alt="White Knight Laundry company logo" style="height:40px;width:40px;object-fit:contain;border-radius:6px;">
+        <div class="nav-brand-name">WHITE KNIGHT <span>LAUNDRY</span></div>
+    </div>
+    <div class="nav-right">
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('ge')">GE</button>
+            <button class="lang-btn" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="https://wa.me/380674680507" class="nav-cta" target="_blank">📲 WhatsApp</a>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+    <img src="logo.webp" alt="White Knight Laundry logo large" style="width:100px;height:100px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(27,198,232,0.3));">
+    <div class="hero-eyebrow">White Knight Laundry • Adjara, Georgia</div>
+
+    <h1 data-lang="ge">სამრეცხაო სერვისი</h1>
+    <h1 data-lang="ru">Стираем для отелей</h1>
+    <h1 data-lang="en">We Wash for Hotels</h1>
+
+    <div class="hero-sub-ka" data-lang="ge">
+        <span>კომერციული სამრეცხაო სერვისი • აჭარა</span>
+    </div>
+    <div class="hero-sub-ka" data-lang="ru">Коммерческая прачечная • Аджария</div>
+    <div class="hero-sub-en" data-lang="en">Commercial Laundry Service • Adjara</div>
+
+    <p class="hero-desc" data-lang="ge">
+        სასტუმროების, აპარტამენტ-სასტუმროებისა და სარესტორნო კომპლექსების საიმედო სამრეცხაო პარტნიორი. 24-სთ-იანი შესრულება, უფასო ჩამოსვლა-მიწოდება, SLA გარანტია.
+    </p>
+    <p class="hero-desc" data-lang="ru">
+        Надёжный прачечный партнёр для отелей, апарт-отелей и ресторанных комплексов. Срок 24 часа, бесплатный вывоз и доставка, гарантия SLA.
+    </p>
+    <p class="hero-desc" data-lang="en">
+        The reliable laundry partner for hotels, apart-hotels and restaurant complexes in Adjara. 24h turnaround, free pickup & delivery, SLA guaranteed.
+    </p>
+
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="stat-val">2<span>t</span></div>
+            <div class="stat-lbl" data-lang="ge">დღ. სიმძლავრე</div>
+            <div class="stat-lbl" data-lang="ru">В сутки</div>
+            <div class="stat-lbl" data-lang="en">Daily capacity</div>
+        </div>
+        <div class="hero-stat">
+            <div class="stat-val">24<span>h</span></div>
+            <div class="stat-lbl" data-lang="ge">შესრულება</div>
+            <div class="stat-lbl" data-lang="ru">Срок выдачи</div>
+            <div class="stat-lbl" data-lang="en">Turnaround</div>
+        </div>
+        <div class="hero-stat">
+            <div class="stat-val" style="font-size:20px">FREE</div>
+            <div class="stat-lbl" data-lang="ge">ჩამოსვლა / მიწოდება</div>
+            <div class="stat-lbl" data-lang="ru">Вывоз / доставка</div>
+            <div class="stat-lbl" data-lang="en">Pickup & delivery</div>
+        </div>
+        <div class="hero-stat">
+            <div class="stat-val">7<span>/7</span></div>
+            <div class="stat-lbl" data-lang="ge">დღე კვირაში</div>
+            <div class="stat-lbl" data-lang="ru">Дней в неделю</div>
+            <div class="stat-lbl" data-lang="en">Days a week</div>
+        </div>
+    </div>
+
+    <div class="hero-actions">
+        <a href="https://wa.me/380674680507" class="btn-teal" target="_blank">
+            📲
+            <span data-lang="ge">WhatsApp-ზე მოგვწერეთ</span>
+            <span data-lang="ru">Написать в WhatsApp</span>
+            <span data-lang="en">Message on WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/batumi_white_knight/" class="btn-outline" target="_blank">
+            📸 @batumi_white_knight
+        </a>
+    </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+    <div class="sec-header">
+        <div class="sec-tag" data-lang="ge">სერვისები</div>
+        <div class="sec-tag" data-lang="ru">Услуги</div>
+        <div class="sec-tag" data-lang="en">Services</div>
+
+        <div class="sec-title" data-lang="ge">ვრეცხავთ</div>
+        <div class="sec-title" data-lang="ru">Мы стираем</div>
+        <div class="sec-title" data-lang="en">What We Wash</div>
+
+        <div class="sec-sub-ru" data-lang="ge">მომსახურების სახეები</div>
+        <div class="sec-sub-ru" data-lang="ru">Виды услуг</div>
+        <div class="sec-sub-en" data-lang="en">Service types</div>
+        <div class="sec-divider"></div>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="svc-num">01</div>
+            <div class="svc-name-ka" data-lang="ge">სასტუმროს თეთრეული</div>
+            <div class="svc-name-ka" data-lang="ru">Гостиничное бельё</div>
+            <div class="svc-name-ka" data-lang="en">Hotel Linen</div>
+            <div class="svc-name-ru">Гостиничное бельё</div>
+            <div class="svc-name-en">Hotel linen</div>
+        </div>
+        <div class="service-card">
+            <div class="svc-num">02</div>
+            <div class="svc-name-ka" data-lang="ge">პირსახოცები</div>
+            <div class="svc-name-ka" data-lang="ru">Полотенца</div>
+            <div class="svc-name-ka" data-lang="en">Towels</div>
+            <div class="svc-name-ru">Полотенца</div>
+            <div class="svc-name-en">Towels</div>
+        </div>
+        <div class="service-card">
+            <div class="svc-num">03</div>
+            <div class="svc-name-ka" data-lang="ge">ფორმები</div>
+            <div class="svc-name-ka" data-lang="ru">Форменная одежда</div>
+            <div class="svc-name-ka" data-lang="en">Staff Uniforms</div>
+            <div class="svc-name-ru">Форменная одежда</div>
+            <div class="svc-name-en">Staff uniforms</div>
+        </div>
+        <div class="service-card">
+            <div class="svc-num">04</div>
+            <div class="svc-name-ka" data-lang="ge">სუფრის თეთრეული</div>
+            <div class="svc-name-ka" data-lang="ru">Столовый текстиль</div>
+            <div class="svc-name-ka" data-lang="en">Table Linen</div>
+            <div class="svc-name-ru">Столовый текстиль</div>
+            <div class="svc-name-en">Table linen</div>
+        </div>
+        <div class="service-card">
+            <div class="svc-num">05</div>
+            <div class="svc-name-ka" data-lang="ge">ხალათები-ხალიჩები</div>
+            <div class="svc-name-ka" data-lang="ru">Халаты / пледы</div>
+            <div class="svc-name-ka" data-lang="en">Robes & Blankets</div>
+            <div class="svc-name-ru">Халаты / пледы</div>
+            <div class="svc-name-en">Robes & blankets</div>
+        </div>
+        <div class="service-card">
+            <div class="svc-num">06</div>
+            <div class="svc-name-ka" data-lang="ge">ფარდები</div>
+            <div class="svc-name-ka" data-lang="ru">Шторы</div>
+            <div class="svc-name-ka" data-lang="en">Curtains</div>
+            <div class="svc-name-ru">Шторы</div>
+            <div class="svc-name-en">Curtains</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+    <div class="sec-header">
+        <div class="sec-tag" data-lang="ge">უპირატესობა</div>
+        <div class="sec-tag" data-lang="ru">Преимущества</div>
+        <div class="sec-tag" data-lang="en">Why Choose Us</div>
+
+        <div class="sec-title" data-lang="ge">რატომ ჩვენ</div>
+        <div class="sec-title" data-lang="ru">Почему мы</div>
+        <div class="sec-title" data-lang="en">Why White Knight</div>
+        <div class="sec-divider"></div>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon-box">⏱️</div>
+            <div>
+                <div class="why-title-ka" data-lang="ge">24-სთ-იანი გარანტია</div>
+                <div class="why-title-ka" data-lang="ru">Гарантия 24 часа</div>
+                <div class="why-title-ka" data-lang="en">24-Hour Guarantee</div>
+                <div class="why-title-ru">Гарантия 24 часа</div>
+                <div class="why-desc" data-lang="ge">სეზონის მიუხედავად — 24 საათში ვუბრუნებთ.</div>
+                <div class="why-desc" data-lang="ru">Независимо от сезона — возвращаем за 24 часа.</div>
+                <div class="why-desc" data-lang="en">Regardless of season — returned within 24 hours.</div>
+            </div>
+        </div>
+        <div class="why-card">
+            <div class="why-icon-box">🚚</div>
+            <div>
+                <div class="why-title-ka" data-lang="ge">უფასო წაღება-მიწოდება</div>
+                <div class="why-title-ka" data-lang="ru">Бесплатный вывоз и доставка</div>
+                <div class="why-title-ka" data-lang="en">Free Pickup & Delivery</div>
+                <div class="why-title-ru">Бесплатно по Аджарии</div>
+                <div class="why-desc" data-lang="ge">აჭარისა და გურიის მასშტაბით — ყოველი ვიზიტი გრაფიკით.</div>
+                <div class="why-desc" data-lang="ru">По всей Аджарии — каждый визит по расписанию.</div>
+                <div class="why-desc" data-lang="en">Across all of Adjara — every visit on schedule.</div>
+            </div>
+        </div>
+        <div class="why-card">
+            <div class="why-icon-box">📋</div>
+            <div>
+                <div class="why-title-ka" data-lang="ge">ხელშეკრულება</div>
+                <div class="why-title-ka" data-lang="ru">договор</div>
+                <div class="why-title-ka" data-lang="en">Contract</div>
+                <div class="why-title-ru">Юридические гарантии</div>
+                <div class="why-desc" data-lang="ge">ყოველთვიური ანგარიშ-ფაქტურა, ფიქსირებული ტარიფი.</div>
+                <div class="why-desc" data-lang="ru">Ежемесячное выставление счёта, фиксированный тариф.</div>
+                <div class="why-desc" data-lang="en">Monthly invoicing, fixed rate, written guarantees.</div>
+            </div>
+        </div>
+        <div class="why-card">
+            <div class="why-icon-box">🏭</div>
+            <div>
+                <div class="why-title-ka" data-lang="ge">2 ტ/დღე სიმძლავრე</div>
+                <div class="why-title-ka" data-lang="ru">Мощность 2 т/сутки</div>
+                <div class="why-title-ka" data-lang="en">2 Tons/Day Capacity</div>
+                <div class="why-title-ru">Готовы к пиковому сезону</div>
+                <div class="why-desc" data-lang="ge">სეზონური პიკი? ადგილი გვაქვს — ყოველთვის.</div>
+                <div class="why-desc" data-lang="ru">Пиковый сезон? Мы всегда справимся с объёмом.</div>
+                <div class="why-desc" data-lang="en">Peak season? We always have capacity for you.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how">
+    <div class="sec-header">
+        <div class="sec-tag" data-lang="ge">პროცესი</div>
+        <div class="sec-tag" data-lang="ru">Процесс</div>
+        <div class="sec-tag" data-lang="en">How It Works</div>
+
+        <div class="sec-title" data-lang="ge">3 ნაბიჯი</div>
+        <div class="sec-title" data-lang="ru">3 шага</div>
+        <div class="sec-title" data-lang="en">3 Simple Steps</div>
+        <div class="sec-divider"></div>
+    </div>
+
+    <div class="steps-row">
+        <div class="step-card">
+            <div class="step-circle">1</div>
+            <div class="step-ka" data-lang="ge">შეკვეთა</div>
+            <div class="step-ka" data-lang="ru">Заявка</div>
+            <div class="step-ka" data-lang="en">Request</div>
+            <div class="step-ru">Заявка</div>
+            <div class="step-en">Request</div>
+            <div class="step-note" data-lang="ge">WhatsApp-ით მოგვწერეთ ან დარეკეთ — ვადასტურებთ გამოსვლის დროს.</div>
+            <div class="step-note" data-lang="ru">Напишите в WhatsApp или позвоните — подтверждаем время выезда.</div>
+            <div class="step-note" data-lang="en">Message or call us — we confirm the pickup time same day.</div>
+        </div>
+        <div class="step-card">
+            <div class="step-circle">2</div>
+            <div class="step-ka" data-lang="ge">ჩამოსვლა</div>
+            <div class="step-ka" data-lang="ru">Вывоз</div>
+            <div class="step-ka" data-lang="en">Pickup</div>
+            <div class="step-ru">Вывоз</div>
+            <div class="step-en">Pickup</div>
+            <div class="step-note" data-lang="ge">ჩამოვდივართ, ვიღებთ თეთრეულს, ვამუშავებთ ჩვენს ობიექტზე.</div>
+            <div class="step-note" data-lang="ru">Приезжаем, забираем бельё, обрабатываем на нашем объекте.</div>
+            <div class="step-note" data-lang="en">We arrive, collect the linen, and process it at our facility.</div>
+        </div>
+        <div class="step-card">
+            <div class="step-circle">3</div>
+            <div class="step-ka" data-lang="ge">მიწოდება</div>
+            <div class="step-ka" data-lang="ru">Доставка</div>
+            <div class="step-ka" data-lang="en">Delivery</div>
+            <div class="step-ru">Доставка</div>
+            <div class="step-en">Delivery</div>
+            <div class="step-note" data-lang="ge">24 საათში ვუბრუნებთ — სუფთა, გაუთოებულ, შეფუთულ.</div>
+            <div class="step-note" data-lang="ru">Возвращаем за 24 часа — чистым, отглаженным, упакованным.</div>
+            <div class="step-note" data-lang="en">Returned in 24h — clean, pressed and packaged.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+    <div class="sec-header">
+        <div class="sec-tag" data-lang="ge">ფასი კგ-ზე</div>
+        <div class="sec-tag" data-lang="ru">Цена за кг</div>
+        <div class="sec-tag" data-lang="en">Price per kg</div>
+
+        <div class="sec-title" data-lang="ge">ფასი</div>
+        <div class="sec-title" data-lang="ru">Тарифы</div>
+        <div class="sec-title" data-lang="en">Pricing</div>
+
+        <div class="sec-sub-ru" data-lang="ge">დამატებითი ინფორმაციისთვის — გამოიძახეთ</div>
+        <div class="sec-sub-ru" data-lang="ru">Для уточнения — свяжитесь с нами</div>
+        <div class="sec-sub-en" data-lang="en">For volume quotes — contact us</div>
+        <div class="sec-divider"></div>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="price-card">
+            <div class="price-type-ka" data-lang="ge">სტანდარტი</div>
+            <div class="price-type-ka" data-lang="ru">Стандарт</div>
+            <div class="price-type-ka" data-lang="en">Standard</div>
+            <div class="price-type-ru">Стандарт / Standard</div>
+            <div class="price-val">3 <span>GEL</span></div>
+            <div class="price-per" data-lang="ge">/ კგ</div>
+            <div class="price-per" data-lang="ru">/ кг</div>
+            <div class="price-per" data-lang="en">/ kg</div>
+            <ul class="price-features">
+                <li data-lang="ge">24-სთ შესრულება</li>
+                <li data-lang="ru">Срок 24 часа</li>
+                <li data-lang="en">24h turnaround</li>
+                <li data-lang="ge">უფასო მიწოდება</li>
+                <li data-lang="ru">Бесплатная доставка</li>
+                <li data-lang="en">Free pickup & delivery</li>
+                <li data-lang="ge">ხარისხის გარანტია</li>
+                <li data-lang="ru">Гарантия качества</li>
+                <li data-lang="en">Quality guarantee</li>
+            </ul>
+        </div>
+        <div class="price-card featured">
+            <div class="price-badge">★ Popular</div>
+            <div class="price-type-ka" data-lang="ge">კორპორატიული</div>
+            <div class="price-type-ka" data-lang="ru">Корпоративный</div>
+            <div class="price-type-ka" data-lang="en">Corporate</div>
+            <div class="price-type-ru">Корпоративный / Corporate</div>
+            <div class="price-val" data-lang="ge">შეთავაზება</div>
+            <div class="price-val" data-lang="ru">По договору</div>
+            <div class="price-val" data-lang="en" style="font-size:22px">Custom</div>
+            <div class="price-per" data-lang="ge">ყოველთვიური გადახდა</div>
+            <div class="price-per" data-lang="ru">Ежемесячная оплата</div>
+            <div class="price-per" data-lang="en">Monthly invoicing</div>
+            <ul class="price-features">
+                <li data-lang="ge">ხელშეკრულება</li>
+                <li data-lang="ru">Договор</li>
+                <li data-lang="en">Contract</li>
+                <li data-lang="ge">ფიქსირებული ტარიფი</li>
+                <li data-lang="ru">Фиксированный тариф</li>
+                <li data-lang="en">Fixed rate</li>
+                <li data-lang="ge">პრიორიტეტული რიგი</li>
+                <li data-lang="ru">Приоритетная очередь</li>
+                <li data-lang="en">Priority queue</li>
+            </ul>
+        </div>
+        <div class="price-card">
+            <div class="price-type-ka" data-lang="ge">ქიმწმენდა</div>
+            <div class="price-type-ka" data-lang="ru">Химчистка</div>
+            <div class="price-type-ka" data-lang="en">Dry Clean</div>
+            <div class="price-type-ru">Химчистка / Dry clean</div>
+            <div class="price-val" data-lang="ge">გამოიძახეთ</div>
+            <div class="price-val" data-lang="ru" style="font-size:20px">По запросу</div>
+            <div class="price-val" data-lang="en" style="font-size:20px">On request</div>
+            <div class="price-per" data-lang="ge">ინდივიდუალური ფასი</div>
+            <div class="price-per" data-lang="ru">Индивидуальная цена</div>
+            <div class="price-per" data-lang="en">Individual pricing</div>
+            <ul class="price-features">
+                <li data-lang="ge">დელიკატური ქსოვილები</li>
+                <li data-lang="ru">Деликатные ткани</li>
+                <li data-lang="en">Delicate fabrics</li>
+                <li data-lang="ge">სპეციალური დამუშავება</li>
+                <li data-lang="ru">Специальная обработка</li>
+                <li data-lang="en">Special treatment</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+    <div class="sec-header">
+        <div class="sec-tag" data-lang="ge">კონტაქტი</div>
+        <div class="sec-tag" data-lang="ru">Контакт</div>
+        <div class="sec-tag" data-lang="en">Contact</div>
+
+        <div class="sec-title" data-lang="ge">გაგვიკავშირდით</div>
+        <div class="sec-title" data-lang="ru">Свяжитесь с нами</div>
+        <div class="sec-title" data-lang="en">Get in Touch</div>
+        <div class="sec-divider"></div>
+    </div>
+
+    <div class="contact-grid">
+        <!-- WhatsApp -->
+        <div class="contact-card">
+            <div class="contact-icon">📲</div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value">+38 067 468 05 07</div>
+            <div class="contact-sub" data-lang="ge">ვპასუხობთ Georgian GE · Russian RU · English EN</div>
+            <div class="contact-sub" data-lang="ru">Отвечаем Georgian KA · Russian RU · English EN</div>
+            <div class="contact-sub" data-lang="en">We reply in KA · RU · EN</div>
+            <div class="hours-row">
+                <div class="hours-dot"></div>
+                <div class="hours-text">08:00 – 22:00</div>
+            </div>
+            <br>
+            <a href="https://wa.me/380674680507" class="contact-btn" target="_blank">wa.me/380674680507</a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card ig-card">
+            <div class="contact-icon">📸</div>
+            <div class="contact-label" style="color:#cc2366">Instagram</div>
+            <div class="ig-handle">@batumi_white_knight</div>
+            <div class="qr-wrap">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://www.instagram.com/batumi_white_knight/&color=cc2366&bgcolor=ffffff&qzone=1&format=png" alt="Instagram QR code for @batumi_white_knight">
+            </div>
+            <div class="contact-sub" data-lang="ka">QR-კოდი — სამარტივო გადასვლა</div>
+            <div class="contact-sub" data-lang="ru">QR-код для быстрого перехода</div>
+            <div class="contact-sub" data-lang="en">Scan to follow on Instagram</div>
+            <a href="https://www.instagram.com/batumi_white_knight/" class="contact-btn ig-btn" target="_blank">
+                გამოგვყევი / Подписаться / Follow
+            </a>
+        </div>
+
+        <!-- Location & Hours -->
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div class="contact-label" data-lang="ka">მდებარეობა</div>
+            <div class="contact-label" data-lang="ru">Локация</div>
+            <div class="contact-label" data-lang="en">Location</div>
+            <div class="contact-value" data-lang="ka">აჭარა, საქართველო</div>
+            <div class="contact-value" data-lang="ru">Аджария, Грузия</div>
+            <div class="contact-value" data-lang="en">Adjara, Georgia</div>
+            <div class="contact-sub" data-lang="ka">ჩამოსვლა-მიწოდება — სრულ რეგიონში</div>
+            <div class="contact-sub" data-lang="ru">Вывоз и доставка по всему региону</div>
+            <div class="contact-sub" data-lang="en">Pickup & delivery across the region</div>
+            <br>
+            <div style="background:rgba(27,198,232,0.08); border-radius:12px; padding:16px; border:1px solid rgba(27,198,232,0.2)">
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" data-lang="ge">სამუშაო საათები</div>
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" data-lang="ru">Часы работы</div>
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" data-lang="en">Working Hours</div>
+                <div style="font-size:18px;font-weight:800;color:var(--navy)">08:00 – 22:00</div>
+                <div style="font-size:12px;color:var(--text-light)" data-lang="ge">კვირის ყველა დღე</div>
+                <div style="font-size:12px;color:var(--text-light)" data-lang="ru">Каждый день</div>
+                <div style="font-size:12px;color:var(--text-light)" data-lang="en">Every day of the week</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+    <div style="display:flex;align-items:center;gap:10px;">
+        <img src="logo.webp" alt="White Knight Laundry logo footer" style="height:44px;width:44px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.08);padding:3px;">
+        <div class="footer-brand">WHITE KNIGHT <span>LAUNDRY • ADJARA, GEORGIA</span></div>
+    </div>
+    <a href="https://wa.me/380674680507" class="footer-wa" target="_blank">wa.me/380674680507</a>
+    <a href="https://www.instagram.com/batumi_white_knight/" class="footer-ig" target="_blank">@batumi_white_knight</a>
+</footer>
+
+<script>
+
+function setLang(lang) {
+    // Buttons
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+    // All [data-lang] elements
+    document.querySelectorAll('[data-lang]').forEach(el => {
+        const elLang = el.getAttribute('data-lang');
+        if (elLang === lang) {
+            // Restore appropriate display type
+            if (el.classList.contains('hero-stats') || el.classList.contains('hero-actions')) {
+                el.style.display = 'flex';
+            } else if (el.tagName === 'LI') {
+                el.style.display = 'flex';
+            } else {
+                el.style.display = 'block';
+            }
+        } else {
+            el.style.display = 'none';
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => setLang('ge'));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+});
+</script>
+</body>
+</html>
